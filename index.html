@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>App de Juegos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+font-family: Arial;
+text-align:center;
+background:#ccefff;
+}
+
+button{
+padding:15px;
+font-size:20px;
+margin:10px;
+border-radius:10px;
+border:none;
+}
+
+#mario{
+position:relative;
+width:300px;
+height:150px;
+background:#9be27c;
+margin:auto;
+overflow:hidden;
+}
+
+#player{
+position:absolute;
+bottom:0;
+left:40px;
+width:30px;
+height:30px;
+background:red;
+}
+
+#enemy{
+position:absolute;
+bottom:0;
+right:0;
+width:25px;
+height:25px;
+background:black;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 App de Juegos</h1>
+
+<h2>🍄 Mario Runner</h2>
+
+<div id="mario">
+<div id="player"></div>
+<div id="enemy"></div>
+</div>
+
+<br>
+
+<button onclick="jump()">Saltar</button>
+
+<script>
+let player=document.getElementById("player");
+let enemy=document.getElementById("enemy");
+
+function jump(){
+player.style.bottom="60px";
+
+setTimeout(()=>{
+player.style.bottom="0px";
+},500);
+}
+
+setInterval(()=>{
+let enemyLeft=parseInt(window.getComputedStyle(enemy).getPropertyValue("right"));
+
+enemy.style.right=(enemyLeft+5)+"px";
+
+if(enemyLeft>300){
+enemy.style.right="0px";
+}
+
+let playerBottom=parseInt(window.getComputedStyle(player).getPropertyValue("bottom"));
+
+if(enemyLeft>40 && enemyLeft<70 && playerBottom<20){
+alert("💀 Perdiste");
+enemy.style.right="0px";
+}
+
+},40);
+</script>
+
+</body>
+</html>
